@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@fontsource/marcellus/400.css';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Marcellus', Georgia, serif;
+  --color-creme: #fdfbf5;
+  --color-linha: #e6e8ea;
+  --color-ceu: #e4effa;
+  --color-ceu-forte: #c5dcf3;
+  --color-manteiga: #fdf3c9;
+  --color-manteiga-forte: #f6dc84;
+  --color-tinta: #24405f;
+  --color-texto: #33475c;
+  --color-suave: #5d6f82;
+  --color-ciano: #0f7f93;
+  --color-erro: #a93a3a;
+  --color-erro-claro: #fcecea;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+}
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-creme text-texto font-sans antialiased; }
+  h1, h2, h3 { @apply text-tinta; text-wrap: balance; }
+  h1, h2 { @apply font-display font-normal; }
+  button, select, [role='button'], summary, input[type='checkbox'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-ciano); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(36 64 95 / 0.35); }
+  dialog[open] { animation: surgir 0.18s ease-out; }
+  @keyframes surgir { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+}
+@layer components {
+  /* 16px no celular evita o zoom automático do iOS ao focar. */
+  .campo { @apply w-full min-w-0 rounded-xl border border-[#cbd5df] bg-white px-3 py-2 text-base text-tinta sm:text-[15px] placeholder:text-[#8593a2]; }
+  .campo[aria-invalid='true'] { @apply border-erro; }
+  .editor .tiptap { @apply min-h-40 rounded-b-xl border border-t-0 border-[#cbd5df] bg-white px-4 py-3 text-base text-tinta; }
+  .prosa { @apply max-w-[68ch] leading-relaxed break-words; }
+  .prosa p + p, .editor p + p { margin-top: 0.6em; }
+  .prosa h3, .editor h3 { @apply font-display text-xl mt-3 mb-1; }
+  .prosa ul, .editor ul { @apply list-disc pl-5; }
+  .prosa ol, .editor ol { @apply list-decimal pl-5; }
+  .prosa blockquote, .editor blockquote { @apply bg-ceu rounded-xl px-4 py-2 my-2; }
+}
