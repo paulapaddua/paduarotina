@@ -138,3 +138,15 @@ test('todas as telas abrem sem erro', async ({ page }) => {
   for (const r of ROUTES) { await page.goto(r); await expect(page.getByRole('heading', { level: 1 })).toBeVisible(); await page.screenshot({ path: `.e2e/telas/desktop${r.replace('/', '-')}.png`, fullPage: true }) }
   expect(errors).toEqual([])
 })
+
+test('tema: segue o aparelho, troca pelo menu e continua após recarregar', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  const errors = await start(page), html = page.locator('html')
+  await expect(html).toHaveAttribute('data-theme', 'dark')
+  await page.emulateMedia({ colorScheme: 'light' }); await expect(html).toHaveAttribute('data-theme', 'light')
+  await page.getByRole('button', { name: 'Modo escuro' }).click(); await expect(html).toHaveAttribute('data-theme', 'dark')
+  await page.reload(); await expect(html).toHaveAttribute('data-theme', 'dark')
+  await page.goto('/configuracoes'); await expect(page.getByRole('button', { name: 'Escuro', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Automático' }).click(); await expect(html).toHaveAttribute('data-theme', 'light')
+  expect(errors).toEqual([])
+})

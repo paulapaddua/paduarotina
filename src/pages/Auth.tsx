@@ -2,14 +2,15 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { supabase } from '@/lib/backend'
 import { errorText } from '@/lib/store'
 import { Button } from '@/ui/base'
+import { Landscape } from '@/ui/scene'
 
 export function Welcome({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
-      <div className="flex flex-col justify-end bg-ceu px-6 py-8 sm:px-12 lg:py-16">
-        <p className="font-display text-4xl text-tinta sm:text-6xl">Projeto 2027</p>
-        <p className="mt-3 max-w-[40ch] text-lg">Um ano construído conscientemente: planejamento que vira execução, execução que vira consistência.</p>
-      </div>
+      <div className="p-3"><div className="relative isolate flex h-full min-h-80 flex-col overflow-hidden rounded-[28px] bg-cena px-6 py-8 sm:px-12 lg:py-16"><Landscape seed={0.6} className="max-lg:top-40" />
+        <p className="font-display text-5xl text-tinta sm:text-7xl">Projeto 2027</p>
+        <p className="mt-3 max-w-[36ch] text-tinta sm:text-lg">Um ano construído conscientemente: planejamento que vira execução, execução que vira consistência.</p>
+      </div></div>
       <div className="flex items-start justify-center px-6 py-10 lg:items-center"><div className="w-full max-w-sm">{children}</div></div>
     </div>
   )

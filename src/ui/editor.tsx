@@ -15,7 +15,7 @@ export function Editor({ value, onChange, label }: { value: string; onChange: (h
   const tools = [['Negrito', Bold, on.b, () => c().toggleBold().run()], ['Itálico', Italic, on.i, () => c().toggleItalic().run()], ['Título', Heading, on.h, () => c().toggleHeading({ level: 3 }).run()], ['Lista', List, on.u, () => c().toggleBulletList().run()], ['Lista numerada', ListOrdered, on.o, () => c().toggleOrderedList().run()], ['Citação', Quote, on.q, () => c().toggleBlockquote().run()], ['Desfazer', Undo2, false, () => c().undo().run()], ['Refazer', Redo2, false, () => c().redo().run()]] as const
   return (
     <div className="editor">
-      <div role="toolbar" aria-label="Formatação" className="flex flex-wrap gap-0.5 rounded-t-xl border border-[#cbd5df] bg-ceu/50 p-1">{tools.map(([l, I, a, f]) => <button key={l} type="button" aria-label={l} title={l} aria-pressed={a} onClick={f} className={cx('flex size-9 items-center justify-center rounded-lg text-tinta hover:bg-ceu-forte', a && 'bg-ceu-forte')}><I size={17} /></button>)}</div>
+      <div role="toolbar" aria-label="Formatação" className="flex flex-wrap gap-0.5 rounded-t-xl border border-linha-forte bg-ceu/50 p-1">{tools.map(([l, I, a, f]) => <button key={l} type="button" aria-label={l} title={l} aria-pressed={a} onClick={f} className={cx('flex size-9 items-center justify-center rounded-lg text-tinta hover:bg-ceu-forte', a && 'bg-ceu-forte')}><I size={17} /></button>)}</div>
       <EditorContent editor={ed} />
     </div>
   )

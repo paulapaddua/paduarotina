@@ -86,11 +86,11 @@ function Input({ f, id, v, set, error }: { f: Field; id: string; v: unknown; set
     case 'category': return <CategoryField f={f} id={id} value={v as string} onChange={set} />
     case 'weekdays': return (
       <div id={id} role="group" aria-label={f.label} className="flex flex-wrap gap-1.5">
-        {[1, 2, 3, 4, 5, 6, 0].map((d) => { const on = (v as number[]).includes(d); return <button key={d} type="button" aria-pressed={on} onClick={() => set(on ? (v as number[]).filter((x) => x !== d) : [...(v as number[]), d].sort())} className={cx('min-h-10 rounded-xl px-3 text-sm font-medium', on ? 'bg-tinta text-white' : 'bg-ceu text-tinta')}>{WEEKDAYS[d]}</button> })}
+        {[1, 2, 3, 4, 5, 6, 0].map((d) => { const on = (v as number[]).includes(d); return <button key={d} type="button" aria-pressed={on} onClick={() => set(on ? (v as number[]).filter((x) => x !== d) : [...(v as number[]), d].sort())} className={cx('min-h-10 rounded-xl px-3 text-sm font-medium', on ? 'bg-acao text-sobre-acao' : 'bg-ceu text-tinta')}>{WEEKDAYS[d]}</button> })}
       </div>)
     case 'rating': return (
       <div id={id} role="group" aria-label={f.label} className="flex">
-        {[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" aria-label={`${n} de 5`} aria-pressed={v === n} onClick={() => set(v === n ? null : n)} className="p-1.5"><Star size={24} className={(v as number) >= n ? 'fill-manteiga-forte text-[#a87f00]' : 'text-[#a9b5c1]'} /></button>)}
+        {[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" aria-label={`${n} de 5`} aria-pressed={v === n} onClick={() => set(v === n ? null : n)} className="p-1.5"><Star size={24} className={(v as number) >= n ? 'fill-manteiga-forte text-estrela' : 'text-apagado'} /></button>)}
       </div>)
     case 'number': case 'money': return (
       <div className="relative">{f.type === 'money' && <span className="absolute top-1/2 left-3 -translate-y-1/2 text-suave">R$</span>}
@@ -130,7 +130,7 @@ export function Form<T>({ fields, values, onSubmit, validate, submit = 'Salvar',
         if (f.show && !f.show(v)) return null
         const id = `${uid}-${f.name}`, error = errors[f.name], set = (x: unknown) => setV((p) => ({ ...p, [f.name]: x }))
         const note = (error || f.hint) && <p id={id + '-d'} className={cx('mt-1 text-sm', error ? 'text-erro' : 'text-suave')}>{error || f.hint}</p>
-        if (f.type === 'checkbox') return <div key={f.name} className="col-span-2"><label className="flex items-center gap-2.5 text-tinta"><input id={id} type="checkbox" className="size-5 accent-[#0f7f93]" checked={v[f.name] as boolean} onChange={(e) => set(e.target.checked)} />{f.label}</label>{note}</div>
+        if (f.type === 'checkbox') return <div key={f.name} className="col-span-2"><label className="flex items-center gap-2.5 text-tinta"><input id={id} type="checkbox" className="caixa" checked={v[f.name] as boolean} onChange={(e) => set(e.target.checked)} />{f.label}</label>{note}</div>
         return (
           <div key={f.name} className={f.half ? 'col-span-2 min-[360px]:col-span-1' : 'col-span-2'}>
             <label htmlFor={id} className="mb-1 block text-sm font-medium text-tinta">{f.label}{!f.required && !['weekdays', 'rating', 'category', 'select'].includes(f.type ?? '') && <span className="font-normal text-suave"> (opcional)</span>}</label>

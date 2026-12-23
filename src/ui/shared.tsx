@@ -8,7 +8,7 @@ import { Button, IconButton, confirmAsk } from './base'
 
 export function MonthNav({ month, onChange }: { month: string; onChange: (m: string) => void }) {
   return (
-    <div className="flex items-center gap-1 rounded-xl bg-white">
+    <div className="flex w-fit items-center gap-1 rounded-full bg-papel p-0.5">
       <IconButton label="Mês anterior" onClick={() => onChange(addMonth(month, -1))}><ChevronLeft size={20} /></IconButton>
       <span aria-live="polite" className="min-w-36 text-center font-medium text-tinta first-letter:uppercase">{fmtMonth(month)}</span>
       <IconButton label="Próximo mês" onClick={() => onChange(addMonth(month, 1))}><ChevronRight size={20} /></IconButton>

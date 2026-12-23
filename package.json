@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource/marcellus": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
     "@supabase/supabase-js": "^2.121.0",
     "@tiptap/pm": "^3.35.3",
     "@tiptap/react": "^3.35.3",

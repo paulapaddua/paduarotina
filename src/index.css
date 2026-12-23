@@ -1,26 +1,78 @@
 @import 'tailwindcss';
-@import '@fontsource/marcellus/400.css';
+@import '@fontsource/young-serif/latin-400.css';
+@import '@fontsource/young-serif/latin-ext-400.css';
 @import '@fontsource-variable/figtree';
 
 @theme {
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
-  --font-display: 'Marcellus', Georgia, serif;
+  --font-display: 'Young Serif', Georgia, serif;
   --color-creme: #fdfbf5;
   --color-linha: #e6e8ea;
   --color-ceu: #e4effa;
   --color-ceu-forte: #c5dcf3;
   --color-manteiga: #fdf3c9;
   --color-manteiga-forte: #f6dc84;
-  --color-tinta: #24405f;
+  --color-tinta: #17345a;
+  --color-marinho: #1c4273;
+  --color-azul: #3f7fc9;
+  --color-mar: #d3eff3;
   --color-texto: #33475c;
   --color-suave: #5d6f82;
   --color-ciano: #0f7f93;
   --color-erro: #a93a3a;
   --color-erro-claro: #fcecea;
+  --color-papel: #ffffff;
+  --color-linha-forte: #cbd5df;
+  --color-apagado: #687789;
+  --color-suave-forte: #48607a;
+  --color-mar-forte: #b4e2e8;
+  --color-ciano-forte: #0b5f6e;
+  --color-neutro: #eff1f3;
+  --color-erro-forte: #a93a3a;
+  --color-acao: #17345a;
+  --color-acao-forte: #1c4273;
+  --color-sobre-acao: #ffffff;
+  --color-cena: #cfe3f7;
+  --color-bloco-sol: #f6dc84;
+  --color-contorno: #d9ad2b;
+  --color-selo: #f9e6a0;
+  --color-selo-texto: #5f4a05;
+  --color-estrela: #a87f00;
   --radius-xl: 14px;
-  --radius-2xl: 20px;
+  --radius-2xl: 24px;
 }
+:root {
+  color-scheme: light;
+  --trilho: #dbe8f5; --serie-1: #3f7fc9; --serie-2: #d99a00;
+  --luz: #f9d768; --disco: #fbe08a; --lua: #fdf3c9; --capa: #f6dc84; --capa-morro: #e5b93a; --halo-vazio: rgb(246 220 132 / .25);
+  --halo: rgb(255 255 255 / .28); --halo-sol: rgb(253 243 201 / .3);
+  --cena-1: #a3c8ea; --cena-2: #6fa3d8; --cena-3: #255a92;
+  --azul-ceu: #cfe3f7; --azul-1: #a9cbec; --azul-2: #7fb0de;
+  --sol-ceu: #fbe9ab; --sol-1: #f5d777; --sol-2: #eec351; --sol-disco: #ffffff;
+  --mar-ceu: #c9ebef; --mar-1: #9cd7de; --mar-2: #6cc0ca;
+}
+/* Modo escuro: noite azul, com azul-claro nos destaques e a lua no lugar do sol. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-creme: #0d1828; --color-papel: #15243a; --color-linha: #2a3c55; --color-linha-forte: #46607f;
+  --color-ceu: #1e3350; --color-ceu-forte: #2a4a72; --color-manteiga: #20365a; --color-manteiga-forte: #a9cff5;
+  --color-bloco-sol: #3d4f8c; --color-contorno: #d6e9fc; --color-selo: #3d4f8c; --color-selo-texto: #e6ecff; --color-estrela: #a9cff5;
+  --color-tinta: #eaf2fb; --color-texto: #cddaea; --color-suave: #a3b7ce; --color-suave-forte: #b5c8dd; --color-apagado: #8199b4;
+  --color-marinho: #1a3a63; --color-azul: #6aa3e6; --color-mar: #153c46; --color-mar-forte: #1c515d; --color-ciano: #74d0df; --color-ciano-forte: #9be0ea;
+  --color-neutro: #26374e; --color-erro: #ffa39c; --color-erro-claro: #45242a; --color-erro-forte: #b0403f;
+  --color-acao: #a9cff5; --color-acao-forte: #c9e1fa; --color-sobre-acao: #17345a; --color-cena: #17304f;
+  --trilho: #3b587d; --serie-1: #4a8bd8; --serie-2: #d9705f;
+  --luz: #a9cff5; --disco: #d9e8f8; --lua: #e6eef8; --capa: #7d8fd0; --capa-morro: #4d5fa3; --halo-vazio: rgb(169 207 245 / .1);
+  --halo: rgb(217 232 248 / .1); --halo-sol: rgb(217 232 248 / .1);
+  --cena-1: #234873; --cena-2: #2c5c91; --cena-3: #1f4675;
+  --azul-ceu: #182f4d; --azul-1: #234873; --azul-2: #2d5c91;
+  --sol-ceu: #1e2748; --sol-1: #33427a; --sol-2: #4a5b9e; --sol-disco: #d9e8f8;
+  --mar-ceu: #133640; --mar-1: #1b4f5b; --mar-2: #26707d;
+}
+/* Fundos sempre claros mantêm o texto escuro nos dois temas. */
+[data-theme='dark'] :is(.tinta-fixa, .bg-manteiga-forte) { --color-tinta: #17345a; --color-texto: #2b4056; --color-suave: #33475c; --color-papel: #ffffff; --color-apagado: #5b6b7c; --color-acao: #17345a; --color-sobre-acao: #ffffff; --color-ceu: #dcebfa; --color-azul: #2f6cb3; --trilho: #ffffff8c; }
 @layer base {
+  .tinta-fixa, .bg-manteiga-forte { color: var(--color-texto); }
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-creme text-texto font-sans antialiased; }
   h1, h2, h3 { @apply text-tinta; text-wrap: balance; }
@@ -34,10 +86,14 @@
   @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 }
 @layer components {
+  .cartao { @apply rounded-2xl bg-papel; box-shadow: 0 1px 2px rgb(23 52 90 / .06), 0 10px 28px -14px rgb(23 52 90 / .22); }
+  .caixa { @apply size-6 shrink-0 appearance-none rounded-full border-2 border-apagado bg-papel bg-center bg-no-repeat transition-colors; }
+  .caixa:hover:not(:disabled) { @apply border-tinta bg-ceu; }
+  .caixa:checked { @apply border-acao bg-acao; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23f9d768' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E"); }
   /* 16px no celular evita o zoom automático do iOS ao focar. */
-  .campo { @apply w-full min-w-0 rounded-xl border border-[#cbd5df] bg-white px-3 py-2 text-base text-tinta sm:text-[15px] placeholder:text-[#8593a2]; }
+  .campo { @apply w-full min-w-0 rounded-xl border border-linha-forte bg-papel px-3 py-2 text-base text-tinta sm:text-[15px] placeholder:text-apagado; }
   .campo[aria-invalid='true'] { @apply border-erro; }
-  .editor .tiptap { @apply min-h-40 rounded-b-xl border border-t-0 border-[#cbd5df] bg-white px-4 py-3 text-base text-tinta; }
+  .editor .tiptap { @apply min-h-40 rounded-b-xl border border-t-0 border-linha-forte bg-papel px-4 py-3 text-base text-tinta; }
   .prosa { @apply max-w-[68ch] leading-relaxed break-words; }
   .prosa p + p, .editor p + p { margin-top: 0.6em; }
   .prosa h3, .editor h3 { @apply font-display text-xl mt-3 mb-1; }
@@ -45,3 +101,13 @@
   .prosa ol, .editor ol { @apply list-decimal pl-5; }
   .prosa blockquote, .editor blockquote { @apply bg-ceu rounded-xl px-4 py-2 my-2; }
 }
+[data-theme='dark'] .cartao { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
+[data-theme='dark'] .caixa:checked:not(.bg-manteiga-forte .caixa) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2317345a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E"); }
+[data-theme='dark'] dialog::backdrop { background: rgb(3 8 16 / .65); }
+[data-theme='dark'] .bg-manteiga-forte .caixa:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E"); }
+/* Fora das camadas para vencer as classes utilitárias. */
+.noite h1, .noite .na-cena { color: #fff; }
+.bloco .text-suave { color: var(--color-tinta); }
+.escuro :is(h2, h3, p, dt, dd, span, a) { color: #fff; }
+.escuro .text-suave { color: #c5dcf3; }
+.escuro .selo { color: #17345a; background: var(--color-manteiga-forte); }

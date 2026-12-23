@@ -15,7 +15,7 @@ export function MiniCalendar({ day, onPick }: { day: string; onPick: (d: string)
       <div className="mb-2 flex justify-center"><MonthNav month={m} onChange={setM} /></div>
       <div className="grid grid-cols-7 text-center">
         {DOW.map((x, i) => <span key={i} aria-hidden className="pb-1 text-sm text-suave">{x}</span>)}
-        {monthGrid(m).map((x) => <button key={x} type="button" aria-label={`Abrir ${fmtDate(x)}${busy.has(x) ? ', com tarefas' : ''}`} onClick={() => onPick(x)} className={cx('relative mx-auto flex size-10 items-center justify-center rounded-full text-[15px] tabular-nums', x === day ? 'bg-tinta font-semibold text-white' : monthOf(x) !== m ? 'text-[#8593a2] hover:bg-ceu' : 'text-tinta hover:bg-ceu')}>{+x.slice(8)}{busy.has(x) && <span className={cx('absolute bottom-1 size-1.5 rounded-full', x === day ? 'bg-manteiga-forte' : 'bg-[#3f7fc9]')} />}</button>)}
+        {monthGrid(m).map((x) => <button key={x} type="button" aria-label={`Abrir ${fmtDate(x)}${busy.has(x) ? ', com tarefas' : ''}`} onClick={() => onPick(x)} className={cx('relative mx-auto flex size-10 items-center sm:size-12 justify-center rounded-full text-[15px] tabular-nums', x === day ? 'bg-acao font-semibold text-sobre-acao' : monthOf(x) !== m ? 'text-apagado hover:bg-ceu' : 'text-tinta hover:bg-ceu')}>{+x.slice(8)}{busy.has(x) && <span className={cx('absolute bottom-1 size-1.5 rounded-full', x === day ? 'bg-manteiga-forte' : 'bg-azul')} />}</button>)}
       </div>
     </div>
   )

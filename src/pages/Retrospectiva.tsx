@@ -7,6 +7,7 @@ import { habitRate, inYear, monthSummary, studyMinutes, yearNumbers } from '@/li
 import { toast, useData } from '@/lib/store'
 import { Button, Card, CardTitle, useToday } from '@/ui/base'
 import { ChartCard } from '@/ui/charts'
+import { Landscape } from '@/ui/scene'
 import { Photo, isPhoto } from '@/ui/shared'
 
 const TITLE = `${YEAR} — O ano em que construí minha própria história`
@@ -25,7 +26,7 @@ export default function Retrospectiva() {
   const make = async (share: boolean) => {
     setBusy(true)
     try {
-      const blob = await toBlob(ref.current!, { pixelRatio: 2, backgroundColor: '#e4effa' })
+      const blob = await toBlob(ref.current!, { pixelRatio: 2, backgroundColor: getComputedStyle(ref.current!).backgroundColor })
       if (!blob) throw 0
       const file = new File([blob], `retrospectiva-${YEAR}.png`, { type: 'image/png' })
       if (share && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: TITLE })
@@ -35,13 +36,14 @@ export default function Retrospectiva() {
   const List = ({ title, items, none }: { title: string; items: string[]; none: string }) => <Card><CardTitle>{title}</CardTitle>{items.length ? <ul className="max-h-72 space-y-2 overflow-y-auto">{items.map((x, i) => <li key={i} className="break-words">{x}</li>)}</ul> : <p className="text-suave">{none}</p>}</Card>
   return (
     <div className="space-y-5">
-      <div ref={ref} className="rounded-2xl bg-ceu px-5 py-8 sm:px-10 sm:py-12">
-        <p className="text-lg">{d.settings[0].display_name}</p>
-        <h1 className="mt-2 max-w-[18ch] text-4xl leading-tight sm:text-6xl">{TITLE}</h1>
-        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">{cards.map(([l, v], i) => <div key={l} className={`min-w-0 rounded-2xl p-4 sm:p-5 ${i % 4 === 0 || i % 4 === 3 ? 'bg-manteiga' : 'bg-white'}`}><p className="font-display text-3xl break-words text-tinta sm:text-4xl">{v}</p><p>{l}</p></div>)}</div>
-        {!over && <p className="mt-5 text-sm">Resultado parcial em {fmtDate(now)}</p>}
+      <div ref={ref} className="relative isolate overflow-hidden rounded-[28px] bg-cena px-5 pt-8 pb-6 sm:px-10 sm:pt-12 sm:pb-10">
+        <Landscape seed={0.6} />
+        <p className="text-lg font-semibold text-tinta">{d.settings[0].display_name}</p>
+        <h1 className="mt-2 max-w-[20ch] text-4xl leading-[1.12] sm:text-6xl">{TITLE.replace('O ano', 'O\u00a0ano')}</h1>
+        <div className="mt-24 grid grid-cols-2 gap-3 sm:mt-36 md:grid-cols-3">{cards.map(([l, v], i) => <div key={l} className={`min-w-0 rounded-2xl p-4 sm:p-5 ${i % 4 === 0 || i % 4 === 3 ? 'bg-bloco-sol' : 'bg-papel'}`}><p className="text-3xl font-semibold break-words text-tinta tabular-nums sm:text-4xl">{v}</p><p>{l}</p></div>)}</div>
+        {!over && <p className="mt-5 text-sm text-white">Resultado parcial em {fmtDate(now)}</p>}
       </div>
-      <div className="flex flex-wrap items-center gap-3"><Button busy={busy} onClick={() => make(true)}><Share2 size={18} />Compartilhar</Button><Button kind="soft" disabled={busy} onClick={() => make(false)}><Download size={18} />Baixar imagem</Button><label className="flex min-h-10 items-center gap-2.5"><input type="checkbox" className="size-5 accent-[#0f7f93]" checked={money} onChange={(e) => setMoney(e.target.checked)} />Mostrar valor economizado na imagem</label></div>
+      <div className="flex flex-wrap items-center gap-3"><Button busy={busy} onClick={() => make(true)}><Share2 size={18} />Compartilhar</Button><Button kind="soft" disabled={busy} onClick={() => make(false)}><Download size={18} />Baixar imagem</Button><label className="flex min-h-10 items-center gap-2.5"><input type="checkbox" className="caixa" checked={money} onChange={(e) => setMoney(e.target.checked)} />Mostrar valor economizado na imagem</label></div>
       {!any && <p className="rounded-xl bg-manteiga px-4 py-3">{now < `${YEAR}-01-01` ? `${YEAR} ainda não começou.` : 'Ainda não há registros do ano.'} Esta página se completa sozinha conforme você usa o app.</p>}
       <div className="grid gap-5 lg:grid-cols-2">
         <ChartCard title="Hábitos cumpridos por mês" data={months} series={[{ key: 'hab', name: 'Hábitos' }]} fmt={String} empty={`Sem hábitos em ${YEAR} ainda.`} />

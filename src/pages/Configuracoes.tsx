@@ -5,7 +5,8 @@ import { downloadBackup, parseBackup, restoreBackup } from '@/lib/backup'
 import { fmtDate, today } from '@/lib/date'
 import type { Category, Scope, Settings } from '@/lib/schema'
 import { act, errorText, insert, reload, remove, toast, update, useData } from '@/lib/store'
-import { Button, Card, CardTitle, IconButton, PageHeader, Select, confirmAsk } from '@/ui/base'
+import { setTheme, useTheme } from '@/lib/theme'
+import { Button, Card, CardTitle, IconButton, PageHeader, Select, Tabs, confirmAsk } from '@/ui/base'
 import { Form, FormModal } from '@/ui/form'
 
 const SCOPES: Record<Scope, string> = { meta: 'Metas', tarefa: 'Tarefas', despesa: 'Despesas', receita: 'Receitas', estudo: 'Estudos' }
@@ -20,6 +21,7 @@ function Categories() {
   )
 }
 export default function Configuracoes() {
+  const theme = useTheme((s) => s.mode)
   const s = useData().settings[0], file = useRef<HTMLInputElement>(null), [busy, setBusy] = useState(''), [email, setEmail] = useState(''), [perm, setPerm] = useState('Notification' in window ? Notification.permission : 'unsupported')
   useEffect(() => { supabase?.auth.getUser().then((r) => setEmail(r.data.user?.email ?? '')) }, [])
   const backup = async () => { setBusy('b'); try { const n = await downloadBackup(); toast(n ? `Backup baixado, mas ${n} anexo(s) não puderam ser incluídos.` : 'Backup baixado', n ? 'erro' : 'ok') } catch (e) { toast(errorText(e), 'erro') } finally { setBusy('') } }
@@ -40,6 +42,7 @@ export default function Configuracoes() {
       <PageHeader title="Configurações" />
       <div className="grid gap-5 lg:grid-cols-2">
         <Card><CardTitle>Preferências</CardTitle><Form<Settings> values={s} fields={[{ name: 'display_name', label: 'Seu nome', required: true }, { name: 'reading_goal', label: 'Livros por ano', type: 'number', integer: true, required: true, min: 1, max: 1000, half: true }, { name: 'study_goal_hours', label: 'Horas de estudo por mês', type: 'number', required: true, min: 1, max: 744, half: true }]} onSubmit={async (v) => { await update('settings', s.id, v); toast('Preferências salvas') }} /></Card>
+        <Card><CardTitle>Aparência</CardTitle><Tabs label="Tema" value={theme} onChange={setTheme} options={[['claro', 'Claro'], ['escuro', 'Escuro'], ['auto', 'Automático']]} /><p className="text-suave">No automático, o app acompanha o tema do seu aparelho. A escolha vale só para este navegador.</p></Card>
         <Categories />
         <Card><CardTitle>Backup e restauração</CardTitle><p className="mb-4">O backup reúne todos os registros e anexos em um arquivo. Ele não é criptografado: guarde em um lugar seguro.</p><div className="flex flex-wrap gap-2"><Button busy={busy === 'b'} disabled={!!busy} onClick={backup}><Download size={18} />Baixar backup</Button><Button kind="soft" busy={busy === 'r'} disabled={!!busy} onClick={() => file.current?.click()}><Upload size={18} />Restaurar backup</Button><input ref={file} type="file" accept=".json,application/json" hidden data-testid="restaurar" onChange={(e) => restore(e.target.files?.[0])} /></div><p className="mt-3 text-sm text-suave">Para planilhas, exporte os lançamentos em CSV no Financeiro.</p></Card>
         <Card><CardTitle>Lembretes</CardTitle><p className="mb-4">Os lembretes funcionam enquanto o app está aberto, mesmo em outra aba. Com ele fechado, não há aviso.</p>{perm === 'granted' ? <p className="text-ciano">Notificações ativadas neste aparelho.</p> : perm === 'denied' ? <p>As notificações estão bloqueadas. Libere nas permissões do navegador. Os avisos dentro do app continuam.</p> : perm === 'unsupported' ? <p>Este navegador não oferece notificações. Os avisos dentro do app continuam.</p> : <Button kind="soft" onClick={allow}>Ativar notificações</Button>}</Card>
